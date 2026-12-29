@@ -1,12 +1,12 @@
 # Product B: Kho lạnh 3 dải nhiệt và điều phối giao hàng
 
-**Mã học viên:** [ĐIỀN MÃ HỌC VIÊN] · **Đề:** Product B
+**Đề:** Product B
 
 Dự án giả định cho mục đích học tập. Không có khách hàng thật, dữ liệu thật hay chi phí thật.
 
 ## Tổng quan
 
-- Chia từ bản thiết kế **LAB-4 nộp ngày [ĐIỀN NGÀY NỘP LAB-4]**.
+- Chia từ bản thiết kế **LAB-4** (bản đã nộp).
 - PREMISE **có thay đổi**: 8 chỗ sửa hoặc thêm trong thiết kế, 4 giả định mới. Xem [PREMISE.md](PREMISE.md).
 - **{{value:epics}} epic**, {{value:issues}} issue, {{value:leaves}} hạng mục có điểm, {{value:swp}} SWP, {{value:hours}} giờ.
 - Sprint đã mô phỏng: **Sprint 1** (2027-01-04 → 2027-01-15).

@@ -1,12 +1,12 @@
 # Product B: Kho lạnh 3 dải nhiệt và điều phối giao hàng
 
-**Mã học viên:** [ĐIỀN MÃ HỌC VIÊN] · **Đề:** Product B
+**Đề:** Product B
 
 Dự án giả định cho mục đích học tập. Không có khách hàng thật, dữ liệu thật hay chi phí thật.
 
 ## Tổng quan
 
-- Chia từ bản thiết kế **LAB-4 nộp ngày [ĐIỀN NGÀY NỘP LAB-4]**.
+- Chia từ bản thiết kế **LAB-4** (bản đã nộp).
 - PREMISE **có thay đổi**: 8 chỗ sửa hoặc thêm trong thiết kế, 4 giả định mới. Xem [PREMISE.md](PREMISE.md).
 - **11 epic**, 58 issue, 74 hạng mục có điểm, 348 SWP, 973 giờ.
 - Sprint đã mô phỏng: **Sprint 1** (2027-01-04 → 2027-01-15).
@@ -15,9 +15,9 @@ Dự án giả định cho mục đích học tập. Không có khách hàng th�
 ## Link
 
 - Repo: https://github.com/nhungptc-2751/lab5-cold-chain-backlog
-- GitHub Project: [CHƯA CÓ]
+- GitHub Project: https://github.com/users/nhungptc-2751/projects/1
 - Báo cáo HTML của skill chấm SWP: [`swp-report/index.html`](swp-report/index.html)
-- Kiểm tra bằng cửa sổ ẩn danh: [CHƯA KIỂM]
+- Kiểm tra bằng cửa sổ ẩn danh: đã mở repo, một issue, README và Project khi không đăng nhập ngày 29/12/2026, đều truy cập được. Agent kiểm bằng yêu cầu web không kèm tài khoản, chưa phải cửa sổ ẩn danh của người học
 
 ## Cấu trúc repo
 

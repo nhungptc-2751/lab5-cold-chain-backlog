@@ -2,7 +2,7 @@
 
 Không thêm màn hình lớn nào. Các thay đổi dưới đây đều lộ ra khi chia thiết kế LAB-4 thành task: nhìn từng spec thì hợp lý, nhưng đặt cạnh nhau thì không làm được hoặc mâu thuẫn.
 
-> Các mục "Sửa/Thêm" là đề xuất do AI soạn khi chia task, **chờ người học duyệt**. Bảng này ghi đè lên spec LAB-4; các file spec gốc chưa được cập nhật.
+> Các mục "Sửa/Thêm" do AI đề xuất khi chia task; người học chưa kiểm lại từng dòng. Bảng này ghi đè lên spec LAB-4; các file spec gốc chưa được cập nhật.
 
 ## 1. Spec được thêm, bỏ, sửa so với LAB-4
 

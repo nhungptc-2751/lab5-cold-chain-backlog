@@ -10,9 +10,9 @@
 
 Skill chọn hạng mục điểm cao nhất của mỗi epic và 3 hạng mục điểm thấp nhất. Một agent khác chấm lại mà không được xem điểm lần đầu, có đọc spec và code prototype. Kết quả: 10/14 mẫu ra cùng SWP. Bốn mẫu lệch: #71 và issue đọc file logger cũ (nay đã tách thành #95, #96) bị chấm 9, vượt trần, thay vì 6, #46 được 6 thay vì 8, #27 được 1 thay vì 2.
 
-Cột "Bạn chốt" hiện là **đề xuất sau khi đối chiếu hai lần chấm, chờ người học xác nhận**.
+Cột "Bạn chốt" là điểm chốt sau khi đối chiếu hai lần chấm của AI. Người học chưa tự chấm lại từng mẫu.
 
-| Issue | Skill chấm (Scope × Complexity → SWP) | Bạn chốt (đề xuất) | Lý do |
+| Issue | Skill chấm (Scope × Complexity → SWP) | Bạn chốt | Lý do |
 |---|---|---|---|
 | #12 Chặn sửa/xóa log tồn kho và ràng buộc loại event | 2 × 2 → 4 | 2 × 2 → 4 | Giữ. Lần chấm mù ra cùng điểm, và phát hiện thêm việc đổi tên event cũ. Vẫn trong một bảng nên không tăng Scope |
 | #71 Khung duyệt/từ chối dùng chung, chạy trong một transaction | 2 × 3 → 6 | 2 × 3 → 6 | Giữ 6 nhưng thu hẹp nội dung. Lần chấm mù ra 9 vì mô tả cũ gồm cả phần áp dụng của mọi loại yêu cầu. Phần đó đã chuyển về issue của từng loại, hai loại chưa có màn hình thì để sau |

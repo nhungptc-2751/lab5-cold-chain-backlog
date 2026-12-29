@@ -56,7 +56,7 @@ export function markdownTables(backlog) {
       }),
       ["**Tổng**", `**${backlog.issues.length} (${leaves.filter((x) => x.parentIssue).length})**`, `**${totals.swp}**`, `**${n1(totals.hours)}**`, `${n1(totals.hours / 8)} MD`],
     ]),
-    samples: table(["Issue", "Skill chấm (Scope × Complexity → SWP)", "Bạn chốt (đề xuất)", "Lý do"], sampleLeaves(backlog).map((l) => [
+    samples: table(["Issue", "Skill chấm (Scope × Complexity → SWP)", "Bạn chốt", "Lý do"], sampleLeaves(backlog).map((l) => [
       `${ref(l)} ${l.title}`, `${l.scope} × ${l.complexity} → ${l.skillSwp}`, `${l.finalScope} × ${l.finalComplexity} → ${l.swp}`, l.reviewReason ?? "CHƯA CÓ LÝ DO",
     ])),
     lab1: table(["Phần", "LAB-1 (giờ)", "LAB-5 (giờ)", "Chênh", "Vì sao"], [

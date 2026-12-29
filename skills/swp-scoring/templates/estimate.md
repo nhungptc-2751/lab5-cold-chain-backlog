@@ -10,7 +10,7 @@
 
 Skill chọn hạng mục điểm cao nhất của mỗi epic và 3 hạng mục điểm thấp nhất. Một agent khác chấm lại mà không được xem điểm lần đầu, có đọc spec và code prototype. Kết quả: 10/14 mẫu ra cùng SWP. Bốn mẫu lệch: {#I08.2} và issue đọc file logger cũ (nay đã tách thành {#I51.1}, {#I51.2}) bị chấm 9, vượt trần, thay vì 6, {#I33} được 6 thay vì 8, {#I15} được 1 thay vì 2.
 
-Cột "Bạn chốt" hiện là **đề xuất sau khi đối chiếu hai lần chấm, chờ người học xác nhận**.
+Cột "Bạn chốt" là điểm chốt sau khi đối chiếu hai lần chấm của AI. Người học chưa tự chấm lại từng mẫu.
 
 {{table:samples}}
 

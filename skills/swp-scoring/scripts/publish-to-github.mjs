@@ -40,20 +40,22 @@ await createIssues();
 // Issue chỉ cần quyền repo; phần Project cần thêm quyền project.
 if (!/scopes:.*'project'/i.test(gh(["auth", "status"]))) throw new Error("Thiếu quyền project. Chạy: gh auth refresh -s project");
 const project = ensureProject();
+gql("mutation($p:ID!){updateProjectV2(input:{projectId:$p,public:true}){clientMutationId}}", { p: project.id });
 const fields = ensureFields(project.id);
 await fillProject();
 console.log("Xong:", project.url);
 
 async function createIssues() {
   for (const [name, color] of Object.entries(LABELS)) gh(["label", "create", name, "--color", color, "--force", "--repo", `${owner}/${repo}`]);
-  const existing = new Map(JSON.parse(gh(["issue", "list", "--repo", `${owner}/${repo}`, "--state", "all", "--limit", "500", "--json", "number,title,id"])).map((i) => [i.number, i]));
+  const existing = new Map(JSON.parse(gh(["issue", "list", "--repo", `${owner}/${repo}`, "--state", "all", "--limit", "500", "--json", "number,title,id,body,state"])).map((i) => [i.number, i]));
   for (const s of specs) {
     const { number, title: name } = s.node;
     const found = existing.get(number);
     if (found) {
       if (found.title !== name) throw new Error(`#${number} đang là "${found.title}", không phải "${name}". Repo phải mới tạo, chưa có issue nào.`);
       s.nodeId = found.id;
-      rest("PATCH", `issues/${number}`, { body: s.body, labels: s.labels, state: statusOf(s.node, backlog.leaves) === "Done" ? "closed" : "open" });
+      const state = statusOf(s.node, backlog.leaves) === "Done" ? "closed" : "open";
+      if (found.state.toLowerCase() !== state || found.body.replace(/\r\n/g, "\n") !== s.body) rest("PATCH", `issues/${number}`, { body: s.body, labels: s.labels, state });
       continue;
     }
     const created = rest("POST", "issues", { title: name, body: s.body, labels: s.labels });
@@ -69,7 +71,7 @@ async function createIssues() {
       gql("mutation($p:ID!,$c:ID!){addSubIssue(input:{issueId:$p,subIssueId:$c}){issue{id}}}", { p: idOf.get(s.parent), c: s.nodeId });
       await pause(400);
     }
-    if (statusOf(s.node, backlog.leaves) === "Done") rest("PATCH", `issues/${s.node.number}`, { state: "closed", state_reason: "completed" });
+    if (!existing.has(s.node.number) && statusOf(s.node, backlog.leaves) === "Done") rest("PATCH", `issues/${s.node.number}`, { state: "closed", state_reason: "completed" });
   }
 }
 

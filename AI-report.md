@@ -12,7 +12,7 @@ Công cụ chính: Claude Code. Người học đưa đề bài và spec LAB-4; 
 | Quy ra giờ | Script trong skill | Chỉ dùng hệ số theo loại việc, không cho AI tự đoán giờ từng việc |
 | Báo cáo tiến độ | Script và agent | Số liệu lấy từ cùng file dữ liệu. Yêu cầu nêu việc chưa xong, tốc độ cần đạt và người chịu trách nhiệm từng rủi ro |
 
-**Ghi SWP lên Project.** [CHƯA GHI LÊN PROJECT]
+**Ghi SWP lên Project.** Agent chạy `scripts/publish-to-github.mjs`. Script đọc điểm chốt từ file dữ liệu, tạo issue và sub-issue, rồi gọi API GitHub để điền SWP, giờ ước lượng, trạng thái, Iteration và người làm giả định. Sau đó một script khác đọc ngược từng mục trên Project để so với file dữ liệu: 96 mục, không mục nào lệch. Lần chạy đầu dừng sau khi tạo issue vì tài khoản chưa có quyền `project`; cấp quyền xong chạy lại, phần đã tạo được giữ nguyên.
 
 Không tìm thấy skill chấm SWP chính thức trên máy, trong thư viện skill, trên GitHub và Drive mà tài khoản truy cập được. Vì vậy bài dùng skill tự viết và ghi rõ điều đó ở mọi nơi có điểm.
 

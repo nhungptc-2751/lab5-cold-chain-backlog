@@ -1,10 +1,10 @@
 {
   "fill": {
-    "publish": "[CHƯA GHI LÊN PROJECT]",
+    "publish": "Agent chạy `scripts/publish-to-github.mjs`. Script đọc điểm chốt từ file dữ liệu, tạo issue và sub-issue, rồi gọi API GitHub để điền SWP, giờ ước lượng, trạng thái, Iteration và người làm giả định. Sau đó một script khác đọc ngược từng mục trên Project để so với file dữ liệu: 96 mục, không mục nào lệch. Lần chạy đầu dừng sau khi tạo issue vì tài khoản chưa có quyền `project`; cấp quyền xong chạy lại, phần đã tạo được giữ nguyên.",
     "review": "Đã làm 1 vòng, đã sửa theo kết quả",
     "repoUrl": "https://github.com/nhungptc-2751/lab5-cold-chain-backlog",
-    "projectUrl": "[CHƯA CÓ]",
-    "incognito": "[CHƯA KIỂM]"
+    "projectUrl": "https://github.com/users/nhungptc-2751/projects/1",
+    "incognito": "đã mở repo, một issue, README và Project khi không đăng nhập ngày 29/12/2026, đều truy cập được. Agent kiểm bằng yêu cầu web không kèm tài khoản, chưa phải cửa sổ ẩn danh của người học"
   },
   "why": {
     "EP01": "Prototype đã có khung API, RLS và log. Gói bằng chứng và lưu trữ 3 năm nằm trong số LAB-1 nhưng chưa có thiết kế nên chưa chia",
