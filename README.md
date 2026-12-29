@@ -16,7 +16,7 @@ Dự án giả định cho mục đích học tập. Không có khách hàng th�
 
 - Repo: https://github.com/nhungptc-2751/lab5-cold-chain-backlog
 - GitHub Project: https://github.com/users/nhungptc-2751/projects/1
-- Báo cáo HTML của skill chấm SWP: [`swp-report/index.html`](swp-report/index.html)
+- Báo cáo HTML của skill chấm SWP: [mở trực tiếp](https://nhungptc-2751.github.io/lab5-cold-chain-backlog/swp-report/) (file `swp-report/index.html`)
 - Kiểm tra bằng cửa sổ ẩn danh: đã mở repo, một issue, README và Project khi không đăng nhập ngày 29/12/2026, đều truy cập được. Agent kiểm bằng yêu cầu web không kèm tài khoản, chưa phải cửa sổ ẩn danh của người học
 
 ## Cấu trúc repo
@@ -30,6 +30,7 @@ Dự án giả định cho mục đích học tập. Không có khách hàng th�
 | `progress-report.md` | Báo cáo tiến độ Sprint 1 |
 | `AI-report.md` | Cách dùng AI và cách kiểm kết quả |
 | `swp-report/` | Báo cáo HTML của skill và biểu đồ burndown |
+| `.nojekyll` | File rỗng để GitHub Pages hiển thị báo cáo HTML nguyên bản |
 | `skills/swp-scoring/` | Skill tự viết: thang điểm, dữ liệu backlog, script sinh tài liệu và ghi lên Project |
 
 ## Spec → epic

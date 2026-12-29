@@ -2,7 +2,7 @@
 
 ## 1. Báo cáo HTML của skill
 
-`swp-report/index.html`. Tổng: **{{value:swp}} SWP, {{value:hours}} giờ ({{value:md}} MD)** cho {{value:leaves}} hạng mục.
+`swp-report/index.html` ([mở trực tiếp](https://nhungptc-2751.github.io/lab5-cold-chain-backlog/swp-report/)). Tổng: **{{value:swp}} SWP, {{value:hours}} giờ ({{value:md}} MD)** cho {{value:leaves}} hạng mục.
 
 > **Lưu ý:** báo cáo do skill tự viết `skills/swp-scoring` xuất ra. Lúc làm bài chưa có skill chấm SWP chính thức của khóa học. Thang điểm ghi trong `skills/swp-scoring/SKILL.md`.
 
