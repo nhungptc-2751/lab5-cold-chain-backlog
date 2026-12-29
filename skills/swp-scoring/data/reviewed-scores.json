@@ -1,0 +1,16 @@
+{
+  "I01": { "scope": 2, "complexity": 2, "reason": "Giữ. Lần chấm mù ra cùng điểm, và phát hiện thêm việc đổi tên event cũ. Vẫn trong một bảng nên không tăng Scope" },
+  "I08.2": { "scope": 2, "complexity": 3, "reason": "Giữ 6 nhưng thu hẹp nội dung. Lần chấm mù ra 9 vì mô tả cũ gồm cả phần áp dụng của mọi loại yêu cầu. Phần đó đã chuyển về issue của từng loại, hai loại chưa có màn hình thì để sau" },
+  "I10": { "scope": 3, "complexity": 2, "reason": "Giữ. Hai lần chấm giống nhau: bảng mới, đổi hàm đánh giá, lưu phiên bản ở dòng nhập" },
+  "I14": { "scope": 2, "complexity": 3, "reason": "Đổi thành phần, SWP không đổi. Chỉ là một RPC (Scope 2) nhưng có tranh chấp bấm hai lần (Complexity 3)" },
+  "I22": { "scope": 3, "complexity": 2, "reason": "Giữ. Ba thao tác và thêm trạng thái chờ duyệt, bị từ chối" },
+  "I24.1": { "scope": 2, "complexity": 3, "reason": "Giữ. Khóa dòng là phần khó nhất của phân bổ" },
+  "I33": { "scope": 3, "complexity": 2, "reason": "Giảm 8 → 6. Màn hình danh sách đã có ở prototype, chỉ thêm trạng thái" },
+  "I36": { "scope": 3, "complexity": 2, "reason": "Giữ. Prototype mới có API đọc, chưa có tạo và sửa" },
+  "I42": { "scope": 3, "complexity": 2, "reason": "Đổi thành phần, SWP không đổi. Có hằng số, bảng và kiểm tra ở server (Scope 3), nhưng chỉ là so sánh từng giá trị (Complexity 2)" },
+  "I51.1": { "scope": 2, "complexity": 3, "reason": "Tách từ issue 6 SWP cũ. Lần chấm mù ra 9, vượt trần, nên chia thành đọc file (6) và so ngưỡng (4). Complexity 3 vì chưa có file mẫu" },
+  "I57": { "scope": 4, "complexity": 2, "reason": "Giữ ở mức trần. Đi qua 5 bước nghiệp vụ và 7 mã loại trừ. Nếu làm quá 2 ngày thì tách theo đơn một dải và đơn nhiều dải" },
+  "I03": { "scope": 2, "complexity": 1, "reason": "Giữ điểm, sửa tiêu chí: phải thử trên dữ liệu lớn, vì dữ liệu mẫu quá nhỏ nên DB có thể không dùng index" },
+  "I15": { "scope": 1, "complexity": 1, "reason": "Giảm 2 → 1. Chỉ sửa một nhánh, cách làm đã rõ" },
+  "I17": { "scope": 1, "complexity": 2, "reason": "Giữ. Một nhánh, nhưng phải phân biệt đúng hai loại hạn" }
+}

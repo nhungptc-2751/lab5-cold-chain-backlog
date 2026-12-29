@@ -1,0 +1,136 @@
+// Nguồn dữ liệu duy nhất của backlog (phần 1). Số #, tổng SWP và giờ đều được tính từ đây.
+// leaf(key, title, type, scope, complexity, who, sprint, spec, acceptance[], options)
+export const leaf = (key, title, type, scope, complexity, who, sprint, spec, accept, options = {}) =>
+  ({ key, title, type, scope, complexity, who, sprint, spec, accept, ...options });
+export const parent = (key, title, spec, children) => ({ key, title, spec, children });
+
+export const epics01to06 = [
+  {
+    key: "EP01", title: "Nền tảng dữ liệu, audit và phân quyền",
+    goal: "Mọi thay đổi có dấu vết không sửa được, truy vấn đủ nhanh, mỗi vai trò chỉ thấy và làm đúng việc của mình.",
+    lab1: { label: "BE nền tảng (3.10) + audit BE của FT-24 (10.4)", md: 12.6 },
+    issues: [
+      leaf("I01", "Chặn sửa/xóa log tồn kho và ràng buộc loại event", "DB", 2, 2, "BE-1", 1, "D08, ADR-0005",
+        ["UPDATE/DELETE trên inventory_events bị từ chối kể cả với service role", "event_type ngoài danh sách bị CHECK chặn", "Tên event cũ STATUS_AVAILABLE, STATUS_SCRAPPED được đổi sang STATUS_RELEASE, STATUS_SCRAP ở cả code lẫn dữ liệu", "Giải phóng và hủy lô vẫn chạy sau migration"], { day: 2 }),
+      leaf("I02", "Bảng audit_events và hàm ghi audit dùng chung", "DB", 2, 2, "BE-1", 1, "D08, ADR-0005",
+        ["Lưu entity, action, before, after, actor, thời điểm", "Bảng chỉ ghi thêm giống inventory_events", "Hàm ghi gọi được trong cùng transaction với nghiệp vụ"], { deps: ["I01"], day: 4 }),
+      leaf("I03", "Bổ sung index cho các truy vấn tồn, giao hàng, truy vết", "DB", 2, 1, "BE-2", 1, "D09, NFR-PERF",
+        ["Có đủ 7 index đã liệt kê ở D09", "EXPLAIN dùng index khi thử trên dữ liệu sinh ra có khối lượng gần thực tế (dữ liệu mẫu quá nhỏ để kết luận)"], { day: 1 }),
+      leaf("I04", "Bỏ quyền đi tắt của ADMIN trong kiểm tra vai trò ở API", "BE", 2, 2, "BE-2", 1, "ADR-0002, permissions.md",
+        ["ADMIN gọi API kiểm nhập, phân bổ, xuất kho nhận 403", "Thông báo 403 nêu đúng vai trò cần có", "Test bao phủ 6 vai trò cho từng endpoint ghi"], { day: 3 }),
+      leaf("I05", "Ẩn nút ghi theo vai trò và dùng ngày nghiệp vụ JST", "FE", 2, 2, "FE-1", 1, "D17",
+        ["Vai trò không có quyền không thấy nút ghi", "Mốc hết hạn tính theo ngày JST, có test lúc 00:00–09:00 JST"], { day: 4 }),
+      leaf("I06", "Job đối soát hằng ngày giữa tồn và tổng event", "BE", 2, 2, "BE-1", 5, "ADR-0005",
+        ["Lô lệch được liệt kê kèm số lệch", "Job chạy lại nhiều lần không tạo cảnh báo trùng"], { deps: ["I01", "I14"] }),
+      leaf("I59", "Giới hạn quyền đọc theo vai trò cho ảnh, chứng từ và giờ làm tài xế", "DB", 2, 2, "BE-3", 5, "ADR-0002, permissions.md #7",
+        ["Vai trò không liên quan truy vấn trực tiếp DB không đọc được dòng nào", "Màn hình của vai trò được phép vẫn chạy như cũ"], { deps: ["I18", "I43.1"] }),
+    ],
+  },
+  {
+    key: "EP02", title: "Duyệt chéo dùng chung (maker-checker)",
+    goal: "Người đề nghị không tự duyệt được. Một cơ chế dùng cho lô, chính sách giao, luật giờ lái và cảnh báo mức cao.",
+    lab1: { label: "FT-27 Phê duyệt & thông báo (4.5, 4.6)", md: 8.4 },
+    issues: [
+      leaf("I07", "Bảng change_requests với ràng buộc người duyệt khác người đề nghị", "DB", 2, 2, "BE-2", 1, "D10, PREMISE S-01",
+        ["Có đủ 6 loại yêu cầu, gồm TEMP_POLICY_CHANGE", "CHECK decided_by <> requested_by chặn ở tầng DB", "Mỗi đối tượng chỉ có tối đa 1 yêu cầu PENDING cùng loại"], { day: 5 }),
+      parent("I08", "API lập, duyệt, từ chối, hủy yêu cầu", "D10, permissions.md", [
+        leaf("I08.1", "API lập và hủy yêu cầu theo vai trò maker", "BE", 2, 2, "BE-2", 1, "database-diagram § 2.3",
+          ["Vai trò không phải maker của loại đó nhận 403", "Maker hủy được yêu cầu của mình khi còn PENDING"], { deps: ["I07"], day: 7 }),
+        leaf("I08.2", "Khung duyệt/từ chối dùng chung, chạy trong một transaction", "BE", 2, 3, "BE-2", 1, "database-diagram § 2.3",
+          ["Tự duyệt nhận 403", "Duyệt hai lần chỉ có hiệu lực một lần", "Lỗi khi áp dụng thì yêu cầu vẫn PENDING", "Có điểm nối để từng loại yêu cầu tự gắn phần áp dụng; lô, chính sách giao và cảnh báo làm ở issue riêng; ngưỡng nhiệt và tham số giờ lái chưa làm vì chưa có màn hình"], { deps: ["I08.1", "I02"], state: "In Review" }),
+      ]),
+      leaf("I09", "Hộp thư chờ duyệt cho người có quyền duyệt", "FE", 3, 2, "FE-1", 2, "SC-W-37, permissions.md",
+        ["Chỉ hiện yêu cầu mà người dùng được duyệt", "Từ chối bắt buộc có lý do", "Yêu cầu do chính mình lập không có nút duyệt"], { deps: ["I08"] }),
+    ],
+  },
+  {
+    key: "EP03", title: "Chính sách nhiệt và thời hạn giao có phiên bản",
+    goal: "Đổi chính sách không cần phát hành lại và giao dịch cũ luôn giữ phiên bản đã dùng.",
+    lab1: { label: "FT-25 Master data (4.3, 4.4), LAB-1 tính cả 7 loại master", md: 18.2 },
+    issues: [
+      leaf("I10", "Bảng temperature_policies và đánh giá nhiệt theo phiên bản", "BE", 3, 2, "BE-3", 2, "D01, BR-TEMP-01, ADR-0004",
+        ["Phiên bản 1 đúng bằng giá trị prototype", "Giá trị ở biên được tính là đạt cho cả 3 dải", "Dòng nhập lưu phiên bản chính sách đã dùng"], { deps: ["I07"] }),
+      leaf("I11", "Chính sách giao theo phiên bản và ngày hiệu lực", "DB", 2, 3, "BE-2", 2, "D02, BR-DELWIN-01",
+        ["Khóa chính gồm khách, SKU, phiên bản", "Chọn phiên bản theo ngày xuất của đơn", "48 dòng hiện có chuyển thành phiên bản 1, ô chưa thỏa thuận vẫn để trống"], { deps: ["I07"] }),
+      leaf("I12", "API đổi chính sách giao: lần đầu có hiệu lực ngay, lần sau phải duyệt", "BE", 2, 3, "BE-2", 2, "SCR010, D15, A-03",
+        ["Ô trống nhận giá trị đầu tiên: trả 200, có audit", "Ô đã có giá trị: trả 202 và tạo yêu cầu chờ duyệt", "Duyệt sau ngày hiệu lực trả 422", "Phiên bản đã bị người khác đổi trả 409"], { deps: ["I08", "I11"] }),
+      parent("I13", "Màn hình 納品期限マスタ (SCR010)", "SCR010, WF-SCR010", [
+        leaf("I13.1", "Ma trận khách × SKU: lọc, đếm ô chưa thiết lập, chế độ chỉ đọc", "FE", 2, 2, "FE-2", 2, "SCR010 R2–R4",
+          ["Số ô chưa thiết lập tính từ dữ liệu, không ghi cứng", "Vai trò khác CS chỉ xem"], { deps: ["I11"] }),
+        leaf("I13.2", "Hộp thoại đổi chính sách và khung lịch sử phiên bản", "FE", 3, 2, "FE-2", 3, "SCR010 R5–R6",
+          ["Bắt buộc lý do 5–500 ký tự và ngày hiệu lực từ ngày mai", "Ô đang chờ duyệt bị khóa", "Lịch sử hiện người lập, người duyệt, lý do"], { deps: ["I12", "I13.1"] }),
+      ]),
+    ],
+  },
+  {
+    key: "EP04", title: "Kiểm nhập (SCR003 入荷検品)",
+    goal: "Nhận hàng có đủ bằng chứng, hàng lệch nhiệt hoặc hết hạn tự vào cách ly.",
+    lab1: { label: "FT-02 Kiểm tra & nhận hàng (5.3, 5.4)", md: 14.0 },
+    issues: [
+      leaf("I14", "Chuyển kiểm nhập vào RPC inspect_line", "BE", 3, 2, "BE-3", 2, "ADR-0003, luồng 1 architecture.md",
+        ["Lô, event, cảnh báo ghi cùng một transaction", "Bấm hai lần chỉ sinh một lô, lần hai trả 409"], { deps: ["I02", "I10"] }),
+      leaf("I15", "Sửa lỗi hàng 常温 lệch nhiệt không nhận được", "BE", 1, 2, "BE-3", 2, "D12, A-09",
+        ["Lô 常温 lệch nhiệt được tạo ở trạng thái cách ly, giữ nguyên vị trí", "Không còn lỗi 409 do thiếu vị trí cách ly"], { deps: ["I14"] }),
+      leaf("I16", "Số lượng từ chối, số lượng treo và mã lý do", "BE", 2, 2, "BE-3", 3, "D05, A-17",
+        ["Tồn của lô = nhận − từ chối − treo, tối thiểu 1", "Có từ chối hoặc treo mà thiếu mã lý do thì trả 400"], { deps: ["I14"] }),
+      leaf("I17", "Tự cách ly hàng 消費期限 đã hết hạn khi nhận", "BE", 1, 2, "BE-3", 3, "A-20, BR-EXP-02",
+        ["Lô được tạo ở trạng thái cách ly, có cảnh báo USE_BY_EXPIRED", "Hàng 賞味期限 không đi vào nhánh này"], { deps: ["I14"] }),
+      parent("I18", "Ảnh kiểm nhập bắt buộc cho mọi dòng", "D05, A-16", [
+        leaf("I18.1", "Kho ảnh riêng tư, link tải lên có hạn, kiểm loại và cỡ file", "BE", 2, 2, "BE-2", 3, "SCR003 § Security",
+          ["Người chưa đăng nhập không mở được ảnh", "File trên 10MB hoặc sai loại bị từ chối", "Tối đa 5 ảnh mỗi dòng"]),
+        leaf("I18.2", "Chọn/chụp, xem trước và gỡ ảnh trên form", "FE", 2, 2, "FE-1", 3, "SCR003, WF-SCR003",
+          ["Thiếu ảnh thì không gửi được và có thông báo rõ", "Dùng được ở màn hình dưới 640px"], { deps: ["I18.1"] }),
+      ]),
+      leaf("I19", "Form kiểm nhập đầy đủ trường và trạng thái mới", "FE", 3, 2, "FE-1", 3, "SCR003, WF-SCR003",
+        ["Nhãn hạn đổi đúng theo loại hạn của SKU", "Gạo thiếu xuất xứ và bò sai 10 chữ số bị chặn", "Hiện phiên bản chuẩn nhiệt và người kiểm"], { deps: ["I16", "I17"] }),
+    ],
+  },
+  {
+    key: "EP05", title: "Tồn kho và cách ly (SCR004 在庫照会・隔離)",
+    goal: "Lô cách ly không thể ra khỏi kho nếu chưa có hai người xác nhận.",
+    lab1: { label: "FT-03 Cách ly (5.5, 5.6) + FT-07 Tra cứu tồn (6.7, 6.8)", md: 13.4 },
+    issues: [
+      leaf("I20", "Siết chuyển trạng thái lô: không hủy trực tiếp từ hàng khả dụng", "BE", 2, 2, "BE-3", 3, "BR-QUAR-01",
+        ["Khả dụng → hủy bị từ chối", "Lô đang được giữ cho đơn không cách ly được, thông báo chỉ cách gỡ"], { deps: ["I01"] }),
+      leaf("I21", "Giải phóng và hủy lô qua duyệt chéo", "BE", 2, 2, "BE-3", 3, "D10, BR-QUAR-01",
+        ["QA đề nghị, QA khác hoặc ADMIN duyệt", "Bị từ chối thì lô vẫn cách ly và đề nghị lại được"], { deps: ["I08", "I20"] }),
+      leaf("I22", "Hộp thoại cách ly/giải phóng/hủy và nhãn chờ duyệt", "FE", 3, 2, "FE-2", 3, "SCR004, WF-SCR004",
+        ["Bỏ window.prompt", "Hủy bắt buộc tick xác nhận", "Nhãn chờ duyệt, bị từ chối hiện đúng"], { deps: ["I21"] }),
+      leaf("I23", "Lọc tồn bằng SQL có phân trang", "BE", 2, 1, "BE-2", 4, "SCR004 § Server-side",
+        ["Lọc theo dải, trạng thái, từ khóa chạy ở DB", "50 dòng mỗi trang"], { deps: ["I03"] }),
+    ],
+  },
+  {
+    key: "EP06", title: "Phân bổ và xuất kho (SCR007 引当・出荷)",
+    goal: "Không phân bổ quá tồn, không giao lô đảo ngày, không xuất khi chưa đủ điều kiện.",
+    lab1: { label: "FT-09 Allocation (7.3–7.6) + FT-11 Kiểm tra trước xuất (7.9, 7.10)", md: 29.6 },
+    issues: [
+      parent("I24", "Commit phân bổ trong một transaction có khóa dòng", "D07, ADR-0003", [
+        leaf("I24.1", "RPC allocate_order khóa lô và kiểm lại số khả dụng", "DB", 2, 3, "BE-1", 1, "ADR-0003",
+          ["Khóa dòng lô trước khi kiểm số lượng", "Thiếu tồn thì không ghi dòng nào", "Lưu người giữ hàng"], { deps: ["I02"], day: 8 }),
+        leaf("I24.2", "API phân bổ gọi RPC và trả lý do khi xung đột", "BE", 2, 2, "BE-1", 1, "SCR007 § 引当を確定",
+          ["Xung đột trả 409 kèm danh sách lô đã đổi", "Thứ tự 7 mã loại trừ giữ nguyên, test cũ vẫn đạt"], { deps: ["I24.1"], day: 10 }),
+        leaf("I24.3", "Test đồng thời: hai đơn cùng giành một lô", "QA", 2, 3, "QA-1", 1, "ADR-0003, FR-OUT-02",
+          ["Chạy 50 lần, tổng giữ không bao giờ vượt tồn", "Đúng một đơn thành công khi tồn chỉ đủ một"], { deps: ["I24.2"], state: "In Progress" }),
+      ]),
+      leaf("I25", "Lưu phiên bản chính sách giao khi phân bổ", "BE", 1, 2, "BE-2", 3, "D07, ADR-0004",
+        ["Mỗi dòng giữ hàng có policy_version", "Đổi chính sách sau đó không làm đổi dòng cũ"], { deps: ["I11", "I24"] }),
+      leaf("I26", "Gỡ phân bổ có lý do", "BE", 3, 2, "BE-3", 4, "D13, SCR007 § 引当解除",
+        ["Dòng đã gỡ có trạng thái RELEASED và số khả dụng tăng lại", "Gỡ hết thì đơn về trạng thái chưa phân bổ", "Đơn đang/đã xuất trả 409"], { deps: ["I24"] }),
+      parent("I27", "Xuất kho trong một transaction, gắn với tuyến đã công bố", "D07, A-19", [
+        leaf("I27.1", "RPC ship_order trừ tồn, ghi giao hàng, kiểm lại hạn dùng", "DB", 2, 3, "BE-3", 4, "ADR-0003, BR-EXP-02",
+          ["Lô 消費期限 đã đến hạn bị chặn ở bước xuất", "Lỗi giữa chừng thì không trừ tồn", "Bản ghi giao có trạng thái IN_TRANSIT"], { deps: ["I24"] }),
+        leaf("I27.2", "Chặn xuất khi còn dải nhiệt chưa nằm trong tuyến đã công bố", "BE", 2, 2, "BE-1", 5, "A-19, PREMISE S-03",
+          ["Đơn nhiều dải phải có đủ tuyến cho mọi dải", "Mỗi xe có một số đo nhiệt, ngoài dải trả 422 và mở cảnh báo lệch nhiệt", "Mã quét không thuộc đơn bị từ chối"], { deps: ["I27.1", "I41"] }),
+      ]),
+      leaf("I28", "Xác nhận giao tối thiểu trên web để có mốc 日付逆転", "BE", 3, 2, "BE-2", 5, "D06, PREMISE S-04",
+        ["IN_TRANSIT → ACCEPTED hoặc RETURNED, có audit", "Mốc so sánh = hạn mới nhất của lần giao ACCEPTED gần nhất", "Lần giao RETURNED không được dùng làm mốc", "Bản ghi giao có từ trước được chuyển sang ACCEPTED để không mất mốc"], { deps: ["I27.1"] }),
+      parent("I29", "Màn hình SCR007: phân bổ, gỡ và xuất", "SCR007, WF-SCR007", [
+        leaf("I29.1", "Nút phân bổ, gỡ, xuất và thông báo trên SCR007", "FE", 3, 2, "FE-1", 5, "D16, SCR007, WF-SCR007",
+          ["Chỉ còn lô đảo ngày thì vẫn tạo được cảnh báo", "Nút xuất bị khóa kèm lý do khi chưa có tuyến", "Không còn câu chữ gợi ý được phép bỏ qua luật"], { deps: ["I26", "I27"] }),
+        leaf("I29.2", "Nhập nhiệt độ từng xe và quét mã đối chiếu trước khi xuất", "FE", 2, 2, "FE-1", 5, "SCR007 § 出荷確定, A-19, PREMISE S-03",
+          ["Có một ô nhiệt độ cho mỗi xe chở đơn", "Quét mã lô không thuộc đơn thì báo lỗi ngay", "Mã quét nhận dạng chữ bất kỳ, chưa ép định dạng"], { deps: ["I27.2"] }),
+      ]),
+    ],
+  },
+];

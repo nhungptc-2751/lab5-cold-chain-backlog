@@ -1,0 +1,27 @@
+{
+  "fill": {
+    "publish": "[CHƯA GHI LÊN PROJECT]",
+    "review": "Đã làm 1 vòng, đã sửa theo kết quả",
+    "repoUrl": "https://github.com/nhungptc-2751/lab5-cold-chain-backlog",
+    "projectUrl": "[CHƯA CÓ]",
+    "incognito": "[CHƯA KIỂM]"
+  },
+  "why": {
+    "EP01": "Prototype đã có khung API, RLS và log. Gói bằng chứng và lưu trữ 3 năm nằm trong số LAB-1 nhưng chưa có thiết kế nên chưa chia",
+    "EP02": "Gần bằng nhau. LAB-5 không gồm thông báo email, bù lại có thêm loại yêu cầu mới (PREMISE S-01)",
+    "EP03": "LAB-1 tính 7 loại master, LAB-5 chỉ có chính sách nhiệt và chính sách giao",
+    "EP04": "Luật kiểm nhập đã chạy ở prototype. Phần thêm là ảnh, hàng từ chối/treo và ghi trong một transaction",
+    "EP05": "Màn hình và API đã có ở prototype, chỉ siết luật và thêm duyệt chéo",
+    "EP06": "Bộ 7 luật loại trừ đã có và đã test ở prototype. Phần còn lại là khóa dòng, gỡ phân bổ, xuất kho. Có thêm xác nhận giao tối thiểu (PREMISE S-04)",
+    "EP07": "Danh sách cảnh báo đã có. Hồ sơ sự cố lệch nhiệt nằm trong số LAB-1 nhưng chưa có thiết kế",
+    "EP08": "App tài xế nhận lịch nằm trong số LAB-1 nhưng chưa có thiết kế. Có thêm việc điểm nghỉ và tách đơn theo dải (PREMISE S-02, S-05)",
+    "EP09": "**Tăng.** LAB-1 gộp thành một engine và một màn hình, chưa tính riêng việc nhập giờ thực tế, kiểm tra lại khi dữ liệu về muộn (PREMISE S-07) và bộ test biên",
+    "EP10": "Biểu đồ nhiệt độ chưa có thiết kế. Bảng ngưỡng nhiệt đã tính ở epic chính sách",
+    "EP11": "LAB-1 tính kiểm thử tích hợp cho cả hệ thống, LAB-5 chỉ cho 2 luồng chính và hiệu năng"
+  },
+  "status": {
+    "In Review": "{#I08.2} chờ xem code. Vòng đầu phát hiện duyệt hai lần cùng lúc vẫn áp dụng hai lần",
+    "In Progress": "{#I24.3} bắt đầu trễ vì {#I24.2} chỉ xong vào ngày cuối sprint",
+    "Blocked": "{#I53} chờ khách trả lời, chưa có ngày hẹn"
+  }
+}

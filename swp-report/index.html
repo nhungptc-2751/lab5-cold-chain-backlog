@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Báo cáo chấm SWP</title>
+<style>
+body{font:15px/1.6 system-ui,sans-serif;color:#1f2328;background:#fff;max-width:1100px;margin:0 auto;padding:32px 20px}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:19px;margin:36px 0 8px}
+.note{background:#fff8e1;border:1px solid #e6c65c;padding:12px 16px;border-radius:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #d8dee4;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f6f8fa}td:nth-child(n+5){text-align:right;font-variant-numeric:tabular-nums}
+.sample{background:#eef4ff}.law{background:#fde7e4;color:#8c1d18;border-radius:4px;padding:1px 6px;font-size:12px;white-space:nowrap}
+</style></head><body>
+<h1>Báo cáo chấm SWP</h1>
+<p>74 hạng mục · <b>348 SWP</b> · <b>973 giờ</b> (121,6 MD). Dự án giả định, không có dữ liệu thật.</p>
+<p class="note">Báo cáo do skill tự viết <code>skills/swp-scoring</code> xuất ra, dùng tạm vì chưa có skill chấm SWP chính thức của khóa học.</p>
+<h2>Cách chấm</h2>
+<p>SWP = Scope (1–4) × Complexity (1–3). Trần mỗi hạng mục là 8; vượt trần thì tách. Giờ = SWP × hệ số: DB 2,5 · BE 3 · FE 3 · QA 2 · BA 2.</p>
+<h2>Kết quả từng hạng mục</h2>
+<p>Dòng nền xanh là mẫu được chọn để kiểm lại. “Skill” là điểm chấm lần đầu, “Chốt” là điểm sau khi kiểm.</p>
+<div class="scroll"><table><thead><tr><th>#</th><th>Hạng mục</th><th>Epic</th><th>Loại</th><th>Scope</th><th>Complexity</th><th>Skill</th><th>Chốt</th><th>Giờ</th></tr></thead><tbody>
+<tr class="sample"><td>#12</td><td>Chặn sửa/xóa log tồn kho và ràng buộc loại event</td><td>#1</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class=""><td>#13</td><td>Bảng audit_events và hàm ghi audit dùng chung</td><td>#1</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class="sample"><td>#14</td><td>Bổ sung index cho các truy vấn tồn, giao hàng, truy vết</td><td>#1</td><td>DB</td><td>2</td><td>1</td><td>2</td><td><b>2</b></td><td>5</td></tr>
+<tr class=""><td>#15</td><td>Bỏ quyền đi tắt của ADMIN trong kiểm tra vai trò ở API</td><td>#1</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#16</td><td>Ẩn nút ghi theo vai trò và dùng ngày nghiệp vụ JST</td><td>#1</td><td>FE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#17</td><td>Job đối soát hằng ngày giữa tồn và tổng event</td><td>#1</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#18</td><td>Giới hạn quyền đọc theo vai trò cho ảnh, chứng từ và giờ làm tài xế</td><td>#1</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class=""><td>#19</td><td>Bảng change_requests với ràng buộc người duyệt khác người đề nghị</td><td>#2</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class=""><td>#70</td><td>API lập và hủy yêu cầu theo vai trò maker</td><td>#2</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class="sample"><td>#71</td><td>Khung duyệt/từ chối dùng chung, chạy trong một transaction</td><td>#2</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#21</td><td>Hộp thư chờ duyệt cho người có quyền duyệt</td><td>#2</td><td>FE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class="sample"><td>#22</td><td>Bảng temperature_policies và đánh giá nhiệt theo phiên bản</td><td>#3</td><td>BE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#23</td><td>Chính sách giao theo phiên bản và ngày hiệu lực</td><td>#3</td><td>DB</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>15</td></tr>
+<tr class=""><td>#24</td><td>API đổi chính sách giao: lần đầu có hiệu lực ngay, lần sau phải duyệt</td><td>#3</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#72</td><td>Ma trận khách × SKU: lọc, đếm ô chưa thiết lập, chế độ chỉ đọc</td><td>#3</td><td>FE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#73</td><td>Hộp thoại đổi chính sách và khung lịch sử phiên bản</td><td>#3</td><td>FE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class="sample"><td>#26</td><td>Chuyển kiểm nhập vào RPC inspect_line</td><td>#4</td><td>BE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class="sample"><td>#27</td><td>Sửa lỗi hàng 常温 lệch nhiệt không nhận được</td><td>#4</td><td>BE</td><td>1</td><td>2</td><td>2</td><td><b>1</b></td><td>3</td></tr>
+<tr class=""><td>#28</td><td>Số lượng từ chối, số lượng treo và mã lý do</td><td>#4</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class="sample"><td>#29</td><td>Tự cách ly hàng 消費期限 đã hết hạn khi nhận</td><td>#4</td><td>BE</td><td>1</td><td>2</td><td>2</td><td><b>2</b></td><td>6</td></tr>
+<tr class=""><td>#74</td><td>Kho ảnh riêng tư, link tải lên có hạn, kiểm loại và cỡ file</td><td>#4</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#75</td><td>Chọn/chụp, xem trước và gỡ ảnh trên form</td><td>#4</td><td>FE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#31</td><td>Form kiểm nhập đầy đủ trường và trạng thái mới</td><td>#4</td><td>FE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#32</td><td>Siết chuyển trạng thái lô: không hủy trực tiếp từ hàng khả dụng</td><td>#5</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#33</td><td>Giải phóng và hủy lô qua duyệt chéo</td><td>#5</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class="sample"><td>#34</td><td>Hộp thoại cách ly/giải phóng/hủy và nhãn chờ duyệt</td><td>#5</td><td>FE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#35</td><td>Lọc tồn bằng SQL có phân trang</td><td>#5</td><td>BE</td><td>2</td><td>1</td><td>2</td><td><b>2</b></td><td>6</td></tr>
+<tr class="sample"><td>#76</td><td>RPC allocate_order khóa lô và kiểm lại số khả dụng</td><td>#6</td><td>DB</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>15</td></tr>
+<tr class=""><td>#77</td><td>API phân bổ gọi RPC và trả lý do khi xung đột</td><td>#6</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#78</td><td>Test đồng thời: hai đơn cùng giành một lô</td><td>#6</td><td>QA</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>12</td></tr>
+<tr class=""><td>#37</td><td>Lưu phiên bản chính sách giao khi phân bổ</td><td>#6</td><td>BE</td><td>1</td><td>2</td><td>2</td><td><b>2</b></td><td>6</td></tr>
+<tr class=""><td>#38</td><td>Gỡ phân bổ có lý do</td><td>#6</td><td>BE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#79</td><td>RPC ship_order trừ tồn, ghi giao hàng, kiểm lại hạn dùng</td><td>#6</td><td>DB</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>15</td></tr>
+<tr class=""><td>#80</td><td>Chặn xuất khi còn dải nhiệt chưa nằm trong tuyến đã công bố</td><td>#6</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#40</td><td>Xác nhận giao tối thiểu trên web để có mốc 日付逆転</td><td>#6</td><td>BE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#81</td><td>Nút phân bổ, gỡ, xuất và thông báo trên SCR007</td><td>#6</td><td>FE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#82</td><td>Nhập nhiệt độ từng xe và quét mã đối chiếu trước khi xuất</td><td>#6</td><td>FE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#42</td><td>Mức độ, người nhận, hạn xử lý và mã xử lý cho cảnh báo</td><td>#7</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class=""><td>#43</td><td>Đóng cảnh báo theo loại, mức cao phải duyệt chéo</td><td>#7</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#44</td><td>API nhận xử lý cảnh báo</td><td>#7</td><td>BE</td><td>1</td><td>2</td><td>2</td><td><b>2</b></td><td>6</td></tr>
+<tr class=""><td>#45</td><td>Job tạo cảnh báo sắp hết hạn 賞味期限 (≤7 ngày)</td><td>#7</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class="sample"><td>#46</td><td>Danh sách cảnh báo: đồng hồ hạn, sắp theo hạn, nhận việc, chờ duyệt</td><td>#7</td><td>FE</td><td>4</td><td>2</td><td>8</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#47</td><td>Bảng xe, tài xế và liên kết tuyến</td><td>#8</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class=""><td>#48</td><td>Điểm dừng theo dải nhiệt và bảng điểm nghỉ</td><td>#8</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class="sample"><td>#49</td><td>API lưu nháp và sửa tuyến</td><td>#8</td><td>BE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#83</td><td>Thử nghiệm dịch vụ bản đồ: hạn mức, lưu cache, tuyến xe tải</td><td>#8</td><td>BA</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>8</td></tr>
+<tr class=""><td>#84</td><td>Adapter bản đồ có cache 24 giờ, hết thời gian chờ và báo lỗi</td><td>#8</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#85</td><td>Khung chọn xe, tài xế, giờ ca và lọc danh sách tuyến</td><td>#8</td><td>FE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#86</td><td>Danh sách điểm dừng: thêm đơn, sắp thứ tự, thêm điểm nghỉ</td><td>#8</td><td>FE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#52</td><td>Công bố có phiên bản, bắt buộc lý do khi công bố lại</td><td>#8</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class="sample"><td>#53</td><td>Trần pháp lý trong code và bộ tham số có phiên bản <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#87</td><td>Bảng giờ làm thực tế và lần nhập file <span class="law">giờ lái 2024</span></td><td>#9</td><td>DB</td><td>2</td><td>1</td><td>2</td><td><b>2</b></td><td>5</td></tr>
+<tr class=""><td>#88</td><td>Đọc CSV: kiểm từng dòng, nạp dòng đúng, trả danh sách lỗi <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#89</td><td>Màn hình 勤務実績取込 <span class="law">giờ lái 2024</span></td><td>#9</td><td>FE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#90</td><td>Thời gian ràng buộc trong ngày và số ngày vượt 13h <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#91</td><td>Thời gian nghỉ giữa hai ca <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>1</td><td>3</td><td>3</td><td><b>3</b></td><td>9</td></tr>
+<tr class=""><td>#92</td><td>Lái liên tục 4 giờ, tính từ điểm dừng và điểm nghỉ <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#93</td><td>Trung bình lái 2 ngày và 2 tuần <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#94</td><td>Lũy kế tháng, năm và giờ làm thêm <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#56</td><td>Cổng chặn công bố: thiếu dữ liệu hoặc vi phạm đều dừng <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#57</td><td>Kiểm tra lại tuyến khi giờ thực tế về muộn hoặc khác kế hoạch <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#58</td><td>Gợi ý vị trí chèn điểm nghỉ trước mốc 4 giờ <span class="law">giờ lái 2024</span></td><td>#9</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#59</td><td>Khối kết quả kiểm tra và số giờ tích lũy trên thẻ tuyến <span class="law">giờ lái 2024</span></td><td>#9</td><td>FE</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#60</td><td>Bộ test biên cho từng giới hạn giờ lái <span class="law">giờ lái 2024</span></td><td>#9</td><td>QA</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>12</td></tr>
+<tr class=""><td>#61</td><td>Bảng lần nhập logger và số đo, chia theo tháng</td><td>#10</td><td>DB</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>10</td></tr>
+<tr class="sample"><td>#95</td><td>Đọc CSV logger, chống nạp trùng, lưu số đo</td><td>#10</td><td>BE</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>18</td></tr>
+<tr class=""><td>#96</td><td>So ngưỡng theo đợt và ghi khoảng trống trên 15 phút</td><td>#10</td><td>BE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#63</td><td>Màn hình tải file logger và kết quả nhập</td><td>#10</td><td>FE</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>12</td></tr>
+<tr class=""><td>#64</td><td>Làm rõ giờ lái: ngoại lệ thỏa thuận lao động, định nghĩa tuần/năm, nguồn giờ thực tế <span class="law">giờ lái 2024</span></td><td>#11</td><td>BA</td><td>2</td><td>2</td><td>4</td><td><b>4</b></td><td>8</td></tr>
+<tr class=""><td>#65</td><td>Soạn phương án xử lý hàng treo lúc kiểm nhập và gửi khách chọn</td><td>#11</td><td>BA</td><td>1</td><td>2</td><td>2</td><td><b>2</b></td><td>4</td></tr>
+<tr class=""><td>#66</td><td>Làm rõ mốc 日付逆転 khi hàng còn trên đường và ai duyệt cảnh báo giờ lái</td><td>#11</td><td>BA</td><td>1</td><td>2</td><td>2</td><td><b>2</b></td><td>4</td></tr>
+<tr class=""><td>#67</td><td>Kiểm thử luồng nhập → cách ly → duyệt giải phóng</td><td>#11</td><td>QA</td><td>3</td><td>2</td><td>6</td><td><b>6</b></td><td>12</td></tr>
+<tr class="sample"><td>#68</td><td>Kiểm thử luồng đơn → phân bổ → tuyến → xuất → xác nhận giao</td><td>#11</td><td>QA</td><td>4</td><td>2</td><td>8</td><td><b>8</b></td><td>16</td></tr>
+<tr class=""><td>#69</td><td>Đo hiệu năng phân bổ và truy vết ở mức tải mục tiêu</td><td>#11</td><td>QA</td><td>2</td><td>3</td><td>6</td><td><b>6</b></td><td>12</td></tr>
+</tbody></table></div></body></html>
